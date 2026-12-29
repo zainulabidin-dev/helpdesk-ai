@@ -41,12 +41,14 @@ function useMotionLayer() {
       const el = e.target.closest?.("[data-tilt], .service, .kpi, .mode-banner");
       if (el !== tiltEl) { resetTilt(); tiltEl = el; }
       if (!el) return;
+      // Never move a card under its own controls (e.g. service-card button).
+      if (e.target.closest?.("button, a, input, select, textarea, summary")) { resetTilt(); return; }
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty("--mx", `${x * 100}%`);
       el.style.setProperty("--my", `${y * 100}%`);
-      el.style.setProperty("--ry", `${(x - 0.5) * 9}deg`);
-      el.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
+      el.style.setProperty("--ry", `${(x - 0.5) * 5}deg`);
+      el.style.setProperty("--rx", `${(0.5 - y) * 4.5}deg`);
       el.classList.add("tilting");
     };
     const onLeave = (e) => { if (tiltEl && !tiltEl.contains(e.relatedTarget)) resetTilt(); };

@@ -72,7 +72,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mint);bo
 
 .main{width:min(1200px,100%);margin:0 auto;padding:clamp(1.1rem,3vw,2.4rem) clamp(1rem,3.5vw,2.2rem);flex:1}
 .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:1.6rem;align-items:end;margin:.4rem 0 1.6rem;perspective:1200px}
-.hero-copy{animation:rise .7s var(--ease) both}
+.hero-copy{animation:rise .7s var(--ease) backwards}
 .eyebrow{display:inline-flex;align-items:center;gap:.5rem;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:var(--indigo);
   background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:999px;padding:.38rem .8rem;margin-bottom:.9rem}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(18,168,141,.18);animation:pulse 2.4s infinite}
@@ -83,7 +83,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mint);bo
   border-radius:999px;padding:.42rem .85rem;box-shadow:0 6px 14px -8px rgba(38,29,105,.35);transition:transform .25s var(--ease),border-color .2s}
 .hero-chips span:hover{transform:translateY(-3px) rotate(-.6deg);border-color:var(--mint)}
 .mode-banner{display:flex;gap:.65rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:var(--radius);font-size:.93rem;border:1.5px solid;
-  box-shadow:var(--shadow);animation:rise .7s .12s var(--ease) both;transform-style:preserve-3d;will-change:transform}
+  box-shadow:var(--shadow);animation:rise .7s .12s var(--ease) backwards;transform-style:preserve-3d;will-change:transform}
 .mode-banner svg{flex:0 0 auto;margin-top:2px}
 .mode-banner.fallback{background:linear-gradient(150deg,#fff8e8,var(--amber-soft));border-color:#ecc887;color:#66460a}
 .mode-banner.live{background:linear-gradient(150deg,#ecfbf5,var(--mint-soft));border-color:#93ddca;color:#065143}
@@ -91,7 +91,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mint);bo
 @keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
 
 .card{background:linear-gradient(165deg,rgba(255,255,255,.92),var(--card) 45%);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:clamp(1.05rem,2.4vw,1.5rem);position:relative;animation:riseIn .55s var(--ease) both}
+  box-shadow:var(--shadow);padding:clamp(1.05rem,2.4vw,1.5rem);position:relative;animation:riseIn .55s var(--ease) backwards}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(91,75,216,.10),transparent 62%)}
 .card:hover::before{opacity:1}
@@ -122,7 +122,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mint);bo
 .chat-panel{display:flex;flex-direction:column;gap:.85rem}
 .chat-scroll{height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem;padding:.5rem .25rem;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c9bfe8 transparent}
 .compact .chat-scroll{height:320px}
-.bubble-row{display:flex;gap:.55rem;align-items:flex-end;animation:riseIn .4s var(--ease) both}
+.bubble-row{display:flex;gap:.55rem;align-items:flex-end;animation:riseIn .4s var(--ease) backwards}
 .bubble-row.user{justify-content:flex-end}
 .avatar{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:.95rem;
   background:linear-gradient(140deg,var(--mint-2),var(--indigo-2));box-shadow:0 8px 16px -6px rgba(56,43,150,.6),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -184,10 +184,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mint);bo
 .spinner{width:40px;height:40px;margin:0 auto 1rem;border-radius:50%;border:4px solid var(--line);border-top-color:var(--mint);border-right-color:var(--indigo-2);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.modal-backdrop{position:fixed;inset:0;background:rgba(23,20,46,.58);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;padding:1rem;animation:fade .25s both}
+.modal-backdrop{position:fixed;inset:0;background:rgba(23,20,46,.58);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;padding:1rem;animation:fade .25s backwards}
 @keyframes fade{from{opacity:0}}
 .modal{background:var(--card);border-radius:22px;max-width:500px;width:100%;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:1.5rem;box-shadow:var(--shadow-lift);
-  animation:pop .38s var(--ease) both;transform-origin:50% 60%}
+  animation:pop .38s var(--ease) backwards;transform-origin:50% 60%}
 @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.96) rotateX(6deg)}}
 .modal header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 
@@ -199,7 +199,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--mint);bo
 .widget-fab:hover{transform:translateY(-3px) scale(1.03);background-position:90% 50%}
 .widget-fab:active{transform:scale(.96)}
 .widget-card{width:min(390px,calc(100vw - 2.2rem));background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lift);padding:1rem;
-  animation:pop .38s var(--ease) both;transform-origin:85% 100%}
+  animation:pop .38s var(--ease) backwards;transform-origin:85% 100%}
 .widget-card header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}
 .widget-card header small{display:block;color:var(--muted)}
 footer{padding:1.6rem clamp(1rem,4vw,2.5rem) 6rem;color:var(--muted);font-size:.9rem;text-align:center}
@@ -208,10 +208,13 @@ footer{padding:1.6rem clamp(1rem,4vw,2.5rem) 6rem;color:var(--muted);font-size:.
 .char-count{font-size:.72rem;opacity:.6;flex:0 0 auto}
 .demo-creds{border-top:1px dashed var(--line-2);padding-top:.9rem;display:grid;gap:.6rem;overflow-wrap:anywhere}
 
-/* pointer tilt targets (JS sets --rx/--ry; hover-only devices) */
+/* pointer tilt targets (JS sets --rx/--ry; hover-only devices).
+   Entrance animations use fill backwards, never both: fill forwards would
+   keep overriding the tilt transform after the entrance finished. */
 @media(hover:hover) and (pointer:fine){
   [data-tilt],.service,.kpi,.mode-banner{transition:transform .45s var(--ease),box-shadow .35s,border-color .25s}
   [data-tilt].tilting,.service.tilting,.kpi.tilting,.mode-banner.tilting{transition:transform .08s linear;transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+  .service:focus-within{transform:none}
 }
 
 @media(max-width:900px){

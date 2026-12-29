@@ -1,5 +1,15 @@
 # Changelog
 
+## Premium redesign verify & ship — 2026-12-29
+
+- Audited the earlier redesign attempt: already pushed (aa02252) and live with
+  byte-identical assets; no duplicate redesign created. This pass gentled the
+  3D tilt (9°/8° → 5°/4.5°), paused tilt over a card's own controls and on
+  keyboard focus, re-ran tests/build, pushed, redeployed and live-verified
+  entrance-animation fill (both → backwards) that was silently overriding
+  tilt transforms on animated cards, and live-verified
+  (desktop/mobile/reduced-motion, admin auth, honest demo-fallback label).
+
 ## Premium UI redesign — 2026-12-29
 
 - Porcelain + midnight aurora concierge identity: glass cards, orbital rings, serif display, pointer parallax, CSS 3D tilt on service/KPI/mode cards, shine micro-interactions, staggered entrances, 320px-safe responsive layout, reduced-motion support. No function, auth or honest AI-mode labelling changed.

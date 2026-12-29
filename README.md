@@ -120,7 +120,7 @@ is logged. A production build should persist users in the database.
 
 ## Screenshots
 
-Placeholder — add captures to [`docs/screenshots/`](docs/screenshots/) (see the README there for the shot list): chat page, floating widget, knowledge base, admin analytics, FAQ manager, mobile view.
+Redesign captures live in [`docs/screenshots/`](docs/screenshots/) (`redesign-desktop-chat.png`, `redesign-mobile.png`, plus earlier chat/knowledge/history/admin views). They show the fictional demo business in clearly labelled demo fallback mode.
 
 ## Docs
 
