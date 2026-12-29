@@ -13,3 +13,7 @@
 
 ## 2026-12-29 (Universal upgrade)
 - Copy-answer button, character count, reduced-motion support; Gemini prompt-injection guard + 15s timeout.
+
+## 2026-12-29 (Gemini readiness + infra)
+- Gemini: configurable `GEMINI_TIMEOUT_MS` (default 15000, clamped 1000–60000), one retry on transient errors (429/5xx/network/timeout), blocked/empty responses handled, prompt-marker sanitisation, failure reason logged server-side (never the key); 6 new unit tests (21 total passing).
+- Added MIT `LICENSE` and GitHub Actions CI (`.github/workflows/ci.yml`: install, test, check, build). Not pushed/deployed in this change.

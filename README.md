@@ -51,6 +51,7 @@ See `.env.example` (copy to `server/.env` for local development):
 |---|---|---|
 | `GEMINI_API_KEY` | No | Enables live Gemini answers. Without it: labelled demo fallback. |
 | `GEMINI_MODEL` | No | Gemini model id (default `gemini-2.0-flash`). |
+| `GEMINI_TIMEOUT_MS` | No | Per-attempt Gemini timeout in ms (default `15000`, clamped 1000–60000). One retry on transient errors (429/5xx/network/timeout), then labelled demo fallback. |
 | `MONGODB_URI` | No | Persistence. Without it: seeded in-memory demo store (resets on restart). |
 | `PORT` | No | API port (default `4000`). |
 | `CLIENT_ORIGIN` | No | CORS origin for local dev (default `http://localhost:5173`). |

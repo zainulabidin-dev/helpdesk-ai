@@ -80,7 +80,9 @@ export class HelpDeskService {
         result = { answered: true, text, topic: match.topic, matchedFaqId: match.matchedFaqId };
         mode = "gemini";
         modeLabel = GEMINI_LABEL;
-      } catch {
+      } catch (error) {
+        // Server-side only; message carries status/reason, never the key.
+        console.warn(`Gemini call failed, using demo fallback: ${error.message}`);
         result = fallbackReply(message, faqs, business);
         modeLabel = `${FALLBACK_LABEL} (live Gemini call failed, so local FAQ matching was used)`;
       }

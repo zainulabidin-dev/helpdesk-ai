@@ -1,7 +1,8 @@
 # HelpDesk AI — Deployment
 
-> Status: built and verified **locally only**. Nothing has been deployed yet;
-> these are the steps for when deployment is approved.
+> Status: deployed at https://helpdesk-ai-iota.vercel.app in demo fallback mode
+> (verified 29 Dec 2026, `GET /api/health` → `mode: "demo-fallback"`).
+> Adding `GEMINI_API_KEY` in Vercel + redeploy switches it to live Gemini mode.
 
 ## Vercel (recommended, matches SlotDesk pattern)
 
@@ -14,6 +15,7 @@ dependencies, and rewrites `/api/*` to the serverless function in
    - `GEMINI_API_KEY` — enables live Gemini answers. **Without it the deployed
      site runs in clearly labelled demo fallback mode.**
    - `GEMINI_MODEL` — optional, default `gemini-2.0-flash`.
+   - `GEMINI_TIMEOUT_MS` — optional per-attempt timeout (default 15000).
    - `MONGODB_URI` — optional persistence (e.g. MongoDB Atlas). Without it,
      data is in-memory and may reset between invocations.
 3. Deploy, then verify:

@@ -12,6 +12,8 @@ export function loadConfig(env = process.env) {
     port: Number(env.PORT || 4000),
     geminiApiKey,
     geminiModel: (env.GEMINI_MODEL || "gemini-2.0-flash").trim(),
+    // Per-attempt Gemini timeout, clamped so a bad value cannot hang chat.
+    geminiTimeoutMs: Math.min(60000, Math.max(1000, Number(env.GEMINI_TIMEOUT_MS) || 15000)),
     mongoUri: (env.MONGODB_URI || "").trim(),
     clientOrigin: env.CLIENT_ORIGIN || "http://localhost:5173",
     // The mode is derived only from whether a key is configured. It is
