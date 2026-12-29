@@ -3,7 +3,7 @@
 ```
 client/ (React + Vite)                server/ (Node + Express)
   src/App.jsx        tabs + hero        src/app.js          Express app factory
-  src/views/         Chat, Knowledge,   src/routes/         chat, faqs, leads, analytics
+  src/views/         Chat, Knowledge,   src/routes/         auth, chat, faqs, leads, analytics
                      History, Admin     src/services/       helpdeskService (all logic)
   src/components/    ChatPanel, Widget, src/ai/gemini.js    live Gemini (key-gated)
                      LeadForm, FAQ mgr, src/ai/fallback.js  local FAQ matching
@@ -49,7 +49,13 @@ store-agnostic:
 
 ## Security notes
 
-Security headers, JSON body limit, per-IP rate limits on chat/lead/handoff,
-server-side validation with field errors, no secrets in client code or logs.
-Admin endpoints have no auth in this demo — add authentication and
-authorization before production use with real data.
+Security headers, JSON body limit, per-IP rate limits on chat/lead/handoff
+and login (10/15 min), server-side validation with field errors, no secrets
+in client code or logs. Admin auth (SlotDesk pattern): bcryptjs hashes,
+httpOnly SameSite=Lax JWT session cookie (Secure in production), admin/agent
+roles, no public registration. Public: health, business/services, active
+FAQ read, chat, lead capture, handoff requests. Staff reads: analytics,
+leads, conversations, handoffs, inactive FAQs. Admin-only: FAQ/lead
+mutations and account creation. Users are in-memory only; demo accounts are
+labelled and can be overridden/disabled via env — set `JWT_SECRET` and
+persist users before production use with real data.

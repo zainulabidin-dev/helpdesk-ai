@@ -93,3 +93,4 @@ footer{padding:1.4rem clamp(1rem,4vw,2.5rem) 5.5rem;color:var(--muted);font-size
 .copy-btn:hover,.copy-btn:focus-visible{opacity:1}
 .char-count{font-size:.72rem;opacity:.6;align-self:center}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.demo-creds{border-top:1px solid var(--line);padding-top:.85rem;display:grid;gap:.6rem}

@@ -5,7 +5,7 @@ import { askGemini } from "../ai/gemini.js";
 import { seedConversations, seedFaqs, seedHandoffs, seedLeads } from "../store/seed.js";
 import { notFound } from "../utils/errors.js";
 import { slugId } from "../utils/text.js";
-import { validateChat, validateFaq, validateHandoff, validateLead } from "../utils/validation.js";
+import { validateChat, validateFaq, validateHandoff, validateLead, validateLeadUpdate } from "../utils/validation.js";
 
 const now = () => new Date().toISOString();
 
@@ -127,6 +127,24 @@ export class HelpDeskService {
     return this.store.insert("leads", { id: slugId("lead"), ...data, status: "new", createdAt: now() });
   }
   async listLeads() { return (await this.store.list("leads")).sort((a, b) => b.createdAt.localeCompare(a.createdAt)); }
+
+  async getLead(id) {
+    const lead = await this.store.get("leads", id);
+    if (!lead) throw notFound("Lead not found.");
+    return lead;
+  }
+
+  async updateLead(id, body) {
+    const existing = await this.store.get("leads", id);
+    if (!existing) throw notFound("Lead not found.");
+    const patch = validateLeadUpdate(body);
+    return this.store.update("leads", id, { ...patch, updatedAt: now() });
+  }
+
+  async deleteLead(id) {
+    if (!(await this.store.remove("leads", id))) throw notFound("Lead not found.");
+    return { deleted: true, id };
+  }
 
   async createHandoff(body) {
     const data = validateHandoff(body);

@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.0 — 2026-12-29 (Admin auth)
+
+- Admin authentication replicated from SlotDesk: bcryptjs password hashing,
+  signed JWT in an httpOnly SameSite=Lax session cookie (Secure in
+  production, 12 h), login rate limit (10 attempts / 15 min / IP).
+- Roles: `admin` (full access) and `agent` (read-only staff). No public
+  registration (`POST /api/auth/register` → 403); signed-in admins create
+  accounts via `POST /api/auth/users`.
+- Protected: FAQ create/update/toggle/delete and lead update/delete and
+  account creation are admin-only; analytics, lead list/read, conversations,
+  handoffs and `GET /api/faqs?all=1` are staff-only (401 anonymous, 403
+  agent mutations). Public: health, business/services, active FAQ read,
+  chat, lead capture, handoff requests.
+- New lead endpoints: `GET /api/leads/:id`, `PUT`/`PATCH /api/leads/:id`
+  (status new/contacted/qualified/closed), `DELETE /api/leads/:id`.
+- Labelled demo accounts seeded in memory: admin@helpdesk.demo /
+  demo-admin-123 and agent@helpdesk.demo / demo-agent-123, overridable via
+  `DEMO_ADMIN_*` / `DEMO_AGENT_*`, disable with `SEED_DEMO_ACCOUNTS=false`.
+  `JWT_SECRET` env for production; ephemeral per-process dev fallback with
+  a loud production warning when unset. Users are in-memory only (reset on
+  restart/cold start) — documented demo limitation.
+- Client: login gate for the admin panel (and history), logout, signed-in
+  user/role display, labelled demo credentials with fill buttons, agent
+  read-only view, admin lead mark-contacted/delete actions; API calls send
+  the session cookie (`credentials: "include"`).
+- Tests: 7 new auth tests (anon 401 matrix + public still works, login
+  ok/bad + httpOnly cookie + logout, agent role 403s, no public
+  registration + admin account creation, lead update/delete flow, login
+  rate limit, demo seeding toggle/overrides); existing API tests sign in.
+  28 total passing.
+
 ## 1.0.0 — 2026-12-29
 
 - Initial release, built locally (not yet deployed).

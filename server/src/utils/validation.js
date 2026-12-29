@@ -47,3 +47,65 @@ export function validateFaq(body = {}, partial = false) {
   if (Object.keys(errors).length) throw badRequest("Please fix the highlighted fields.", { fields: errors });
   return faq;
 }
+
+export const ROLES = ["admin", "agent"];
+export const LEAD_STATUSES = ["new", "contacted", "qualified", "closed"];
+
+export function validateLoginInput(body = {}) {
+  const email = clean(body.email).toLowerCase();
+  if (!EMAIL_RE.test(email)) throw badRequest("Please enter a valid email address.", { field: "email" });
+  if (typeof body.password !== "string" || body.password.length === 0 || body.password.length > 128) {
+    throw badRequest("Password is required.", { field: "password" });
+  }
+  return { email, password: body.password };
+}
+
+// Admin-only account creation (there is no public registration). Role
+// defaults to the read-only "agent"; only a signed-in admin may create
+// another admin — enforced in AuthService as well as the route.
+export function validateCreateUserInput(body = {}) {
+  const name = clean(body.name);
+  const email = clean(body.email).toLowerCase();
+  const role = body.role === undefined ? "agent" : clean(body.role);
+  const errors = {};
+  if (name.length < 2 || name.length > 80) errors.name = "Name must be 2–80 characters.";
+  if (!EMAIL_RE.test(email)) errors.email = "Please enter a valid email address.";
+  if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) {
+    errors.password = "Password must be 8–128 characters.";
+  }
+  if (!ROLES.includes(role)) errors.role = `Role must be one of: ${ROLES.join(", ")}.`;
+  if (Object.keys(errors).length) throw badRequest("Please fix the highlighted fields.", { fields: errors });
+  return { name, email, password: body.password, role };
+}
+
+export function validateLeadUpdate(body = {}) {
+  const patch = {};
+  const errors = {};
+  if (body.name !== undefined) {
+    patch.name = clean(body.name);
+    if (patch.name.length < 2) errors.name = "Please enter a name.";
+  }
+  if (body.email !== undefined) {
+    patch.email = clean(body.email);
+    if (!EMAIL_RE.test(patch.email)) errors.email = "Please enter a valid email address.";
+  }
+  if (body.phone !== undefined) {
+    patch.phone = clean(body.phone);
+    if (patch.phone && !PHONE_RE.test(patch.phone)) errors.phone = "Please enter a valid phone number.";
+  }
+  if (body.message !== undefined) {
+    patch.message = clean(body.message);
+    if (patch.message.length < 5 || patch.message.length > 1000) {
+      errors.message = "Message must be 5–1000 characters.";
+    }
+  }
+  if (body.status !== undefined) {
+    patch.status = clean(body.status);
+    if (!LEAD_STATUSES.includes(patch.status)) {
+      errors.status = `Status must be one of: ${LEAD_STATUSES.join(", ")}.`;
+    }
+  }
+  if (Object.keys(errors).length) throw badRequest("Please fix the highlighted fields.", { fields: errors });
+  if (!Object.keys(patch).length) throw badRequest("Nothing to update.", { field: "status" });
+  return patch;
+}

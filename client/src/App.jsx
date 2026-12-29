@@ -49,7 +49,7 @@ export default function App() {
           <>
             {tab === "chat" && <ChatView hd={hd} />}
             {tab === "knowledge" && <KnowledgeView business={hd.business} faqs={hd.faqs} onAsk={ask} />}
-            {tab === "history" && <HistoryView hd={hd} goChat={() => setTab("chat")} />}
+            {tab === "history" && <HistoryView hd={hd} goChat={() => setTab("chat")} goAdmin={() => setTab("admin")} />}
             {tab === "admin" && <AdminView hd={hd} />}
           </>
         )}

@@ -9,7 +9,15 @@ async function withServer(fn) {
   const base = `http://127.0.0.1:${server.address().port}/api`;
   try { await fn(base); } finally { server.close(); }
 }
-const post = (base, path, body) => fetch(`${base}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const post = (base, path, body, cookie) => fetch(`${base}${path}`, { method: "POST", headers: { "Content-Type": "application/json", ...(cookie ? { Cookie: cookie } : {}) }, body: JSON.stringify(body) });
+
+// Sign in as the labelled demo admin and return the session cookie.
+async function loginCookie(base, email = "admin@helpdesk.demo", password = "demo-admin-123") {
+  const res = await post(base, "/auth/login", { email, password });
+  assert.equal(res.status, 200);
+  return res.headers.get("set-cookie").split(";")[0];
+}
+const get = (base, path, cookie) => fetch(`${base}${path}`, { headers: cookie ? { Cookie: cookie } : {} });
 
 test("API health, business, chat, lead, handoff, analytics flow", async () => {
   await withServer(async (base) => {
@@ -32,13 +40,14 @@ test("API health, business, chat, lead, handoff, analytics flow", async () => {
     const handoff = await post(base, "/handoffs", { conversationId: chat.conversationId, reason: "Human please" });
     assert.equal(handoff.status, 201);
 
-    const { analytics } = await (await fetch(`${base}/analytics`)).json();
+    const cookie = await loginCookie(base);
+    const { analytics } = await (await get(base, "/analytics", cookie)).json();
     assert.ok(analytics.totalQuestions >= 2);
     assert.ok(analytics.handoffs >= 1);
 
-    const { conversations } = await (await fetch(`${base}/conversations`)).json();
+    const { conversations } = await (await get(base, "/conversations", cookie)).json();
     assert.ok(conversations.length >= 2);
-    const reopened = await (await fetch(`${base}/conversations/${chat.conversationId}`)).json();
+    const reopened = await (await get(base, `/conversations/${chat.conversationId}`, cookie)).json();
     assert.equal(reopened.conversation.messages.length, 2);
 
     const empty = await post(base, "/chat", { message: "  " });
@@ -49,11 +58,12 @@ test("API health, business, chat, lead, handoff, analytics flow", async () => {
 
 test("API FAQ admin CRUD", async () => {
   await withServer(async (base) => {
-    const created = await (await post(base, "/faqs", { question: "Is wheelchair access available?", answer: "Yes, step-free access is available in this sample scenario.", category: "Visiting", keywords: ["wheelchair", "access"] })).json();
+    const cookie = await loginCookie(base);
+    const created = await (await post(base, "/faqs", { question: "Is wheelchair access available?", answer: "Yes, step-free access is available in this sample scenario.", category: "Visiting", keywords: ["wheelchair", "access"] }, cookie)).json();
     const id = created.faq.id;
-    const toggled = await (await fetch(`${base}/faqs/${id}/toggle`, { method: "PATCH" })).json();
+    const toggled = await (await fetch(`${base}/faqs/${id}/toggle`, { method: "PATCH", headers: { Cookie: cookie } })).json();
     assert.equal(toggled.faq.active, false);
-    const del = await fetch(`${base}/faqs/${id}`, { method: "DELETE" });
+    const del = await fetch(`${base}/faqs/${id}`, { method: "DELETE", headers: { Cookie: cookie } });
     assert.equal(del.status, 200);
   });
 });
