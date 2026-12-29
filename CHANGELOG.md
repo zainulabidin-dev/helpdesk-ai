@@ -10,3 +10,6 @@
 - Honest AI modes: live Gemini when `GEMINI_API_KEY` is configured (KB-grounded prompt, `GEMINI_MODEL` default `gemini-2.0-flash`); otherwise clearly labelled demo fallback (local FAQ matching) in UI, `/api/health` and chat responses. Gemini failures fall back with labelling.
 - Seeded in-memory store by default; optional MongoDB store via `MONGODB_URI` (not live-tested in this build).
 - Server test suite (node:test): fallback matching, unanswered handling, lead/handoff validation, FAQ CRUD, analytics, health mode labelling, Gemini success/failure labelling.
+
+## 2026-12-29 (Universal upgrade)
+- Copy-answer button, character count, reduced-motion support; Gemini prompt-injection guard + 15s timeout.

@@ -89,3 +89,7 @@ input:focus,textarea:focus{outline:2px solid var(--mint);border-color:transparen
 footer{padding:1.4rem clamp(1rem,4vw,2.5rem) 5.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 @media(max-width:860px){.hero,.chat-layout,.grid-2{grid-template-columns:1fr}.chat-scroll{height:400px}
   .topbar nav button span{display:none}.topbar nav button{padding:.55rem .7rem}.bubble{max-width:88%}}
+.copy-btn{float:right;margin-left:.5rem;font-size:.72rem;padding:.15rem .5rem;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;opacity:.75}
+.copy-btn:hover,.copy-btn:focus-visible{opacity:1}
+.char-count{font-size:.72rem;opacity:.6;align-self:center}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
