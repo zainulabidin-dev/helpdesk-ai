@@ -6,7 +6,7 @@ import { modeShort } from "../lib/format.js";
 export default function ChatPanel({ messages, sending, onSend, suggested, compact = false, onHandoff }) {
   const [draft, setDraft] = useState("");
   const endRef = useRef(null);
-  useEffect(() => { const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; endRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); }, [messages, sending]);
+  useEffect(() => { const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; const box = endRef.current?.parentElement; if (box) box.scrollTo({ top: box.scrollHeight, behavior: reduced ? "auto" : "smooth" }); }, [messages, sending]);
 
   const submit = (e) => { e.preventDefault(); if (draft.trim()) { onSend(draft); setDraft(""); } };
 

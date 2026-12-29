@@ -1,5 +1,9 @@
 # Changelog
 
+## Premium UI redesign — 2026-12-29
+
+- Porcelain + midnight aurora concierge identity: glass cards, orbital rings, serif display, pointer parallax, CSS 3D tilt on service/KPI/mode cards, shine micro-interactions, staggered entrances, 320px-safe responsive layout, reduced-motion support. No function, auth or honest AI-mode labelling changed.
+
 ## 1.1.0 — 2026-12-29 (Admin auth)
 
 - Admin authentication replicated from SlotDesk: bcryptjs password hashing,
